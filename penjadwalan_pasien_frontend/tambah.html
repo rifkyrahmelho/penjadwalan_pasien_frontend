@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tambah Jadwal Pasien</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container mt-5">
+    <h2>Tambah Jadwal Pasien</h2>
+    <form id="formJadwal">
+      <div class="mb-3">
+        <label class="form-label">Nama Pasien</label>
+        <input type="text" class="form-control" name="nama" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">NIK</label>
+        <input type="text" class="form-control" name="nik" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Tanggal Kontrol</label>
+        <input type="date" class="form-control" name="tanggal" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Poli Tujuan</label>
+        <select name="poli" class="form-select" required>
+          <option value="">-- Pilih Poli --</option>
+          <option>Poli Umum</option>
+          <option>Poli Gigi</option>
+          <option>Poli Anak</option>
+          <option>Poli Kandungan</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Keterangan</label>
+        <textarea class="form-control" name="keterangan" rows="3"></textarea>
+      </div>
+      <button type="submit" class="btn btn-success">Simpan Jadwal</button>
+      <a href="index.html" class="btn btn-secondary">Kembali</a>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('formJadwal').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const data = {
+        nama: form.nama.value,
+        nik: form.nik.value,
+        tanggal: form.tanggal.value,
+        poli: form.poli.value,
+        keterangan: form.keterangan.value
+      };
+
+      const jadwal = JSON.parse(localStorage.getItem('jadwal_pasien') || '[]');
+      jadwal.push(data);
+      localStorage.setItem('jadwal_pasien', JSON.stringify(jadwal));
+
+      alert('✅ Jadwal berhasil ditambahkan!');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
